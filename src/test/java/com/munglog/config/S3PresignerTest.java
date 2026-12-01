@@ -37,5 +37,8 @@ class S3PresignerTest {
 
         // Then
         assertThat(presignedRequest.url()).isNotNull();
+        assertThat(presignedRequest.url().getProtocol()).isEqualTo("https");
+        assertThat(presignedRequest.url().getHost()).contains("munglog-media-2026");
+        assertThat(presignedRequest.url().getPath()).contains("/test/presigned-upload.txt");
     }
 }
