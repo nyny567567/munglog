@@ -1,6 +1,6 @@
 package com.munglog.validator;
 
-import com.munglog.entity.MediaType;
+import com.munglog.entity.MediaFormat;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -19,10 +19,10 @@ public class MediaFileValidatorTest {
         long fileSize = 1024L * 1024;
 
         // When
-        MediaType result = validator.validate("image/jpeg", fileSize);
+        MediaFormat result = validator.validate("image/jpeg", fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.IMAGE);
+        assertThat(result).isEqualTo(MediaFormat.JPEG);
     }
 
     @Test
@@ -48,10 +48,10 @@ public class MediaFileValidatorTest {
         long fileSize = 1024L * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.IMAGE);
+        assertThat(result).isEqualTo(MediaFormat.PNG);
     }
 
     @Test
@@ -63,10 +63,10 @@ public class MediaFileValidatorTest {
         long fileSize = 1024L * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.IMAGE);
+        assertThat(result).isEqualTo(MediaFormat.WEBP);
     }
 
     @Test
@@ -78,10 +78,10 @@ public class MediaFileValidatorTest {
         long fileSize = 1024L * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.IMAGE);
+        assertThat(result).isEqualTo(MediaFormat.HEIC);
     }
 
     @Test
@@ -93,10 +93,10 @@ public class MediaFileValidatorTest {
         long fileSize = 10L * 1024 * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.VIDEO);
+        assertThat(result).isEqualTo(MediaFormat.MP4);
     }
 
     @Test
@@ -108,10 +108,10 @@ public class MediaFileValidatorTest {
         long fileSize = 10L * 1024 * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.VIDEO);
+        assertThat(result).isEqualTo(MediaFormat.QUICKTIME);
     }
 
     @Test
@@ -151,10 +151,10 @@ public class MediaFileValidatorTest {
         long fileSize = 20L * 1024 * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.IMAGE);
+        assertThat(result).isEqualTo(MediaFormat.JPEG);
     }
 
     @Test
@@ -166,10 +166,10 @@ public class MediaFileValidatorTest {
         long fileSize = 300L * 1024 * 1024;
 
         // When
-        MediaType result = validator.validate(contentType, fileSize);
+        MediaFormat result = validator.validate(contentType, fileSize);
 
         // Then
-        assertThat(result).isEqualTo(MediaType.VIDEO);
+        assertThat(result).isEqualTo(MediaFormat.MP4);
     }
 
     @Test
