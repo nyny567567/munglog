@@ -11,3 +11,11 @@ spring:
       hibernate:
         format_sql: true
       show-sql: true
+
+jwt:
+  secret: 'munglog-test-only-secret-key-1234567890'
+
+aws:
+  s3:
+    region: ap-northeast-2
+    bucket: munglog-media-2026
